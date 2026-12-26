@@ -23,3 +23,7 @@ The full public update.
 ```
 
 Use `public: false` while drafting. Valid `change_type` values are `breaking-change`, `deprecation`, `new-feature`, `improvement`, `bug-fix`, `security`, and `policy`.
+
+## Release cadence
+
+Publish weekly or monthly roundups, grouped by user-facing areas. Use monthly roundups when changes form one coherent release period; use weekly roundups when the volume warrants it. Review both the landing and platform commit histories, summarize user outcomes, and qualify previews and configuration-dependent capabilities. Do not turn every commit into a separate public entry.
