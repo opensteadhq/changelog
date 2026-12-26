@@ -26,4 +26,4 @@ Use `public: false` while drafting. Valid `change_type` values are `breaking-cha
 
 ## Release cadence
 
-Publish weekly or monthly roundups, grouped by user-facing areas. Use monthly roundups when changes form one coherent release period; use weekly roundups when the volume warrants it. Review both the landing and platform commit histories, summarize user outcomes, and qualify previews and configuration-dependent capabilities. Do not turn every commit into a separate public entry.
+Publish weekly roundups, grouped by user-facing areas. Each period runs Monday through Sunday. Review both the landing and platform commit histories, place each change in the week it shipped, summarize user outcomes, and qualify previews and configuration-dependent capabilities. Use the actual publication date, and state the coverage cutoff when publishing before the week ends. Do not turn every commit into a separate public entry or combine weeks into monthly roundups.
