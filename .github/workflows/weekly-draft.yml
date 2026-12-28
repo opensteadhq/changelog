@@ -1,0 +1,46 @@
+name: Weekly changelog draft
+
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      week_start:
+        description: 'Monday of a completed week (YYYY-MM-DD); blank uses last week'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect merged PR notes
+        id: generate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK_START: ${{ inputs.week_start }}
+        run: node scripts/generate-weekly.mjs
+      - name: Open review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEEK_START: ${{ steps.generate.outputs.week_start }}
+          ENTRY: ${{ steps.generate.outputs.entry }}
+        run: |
+          branch="automation/changelog-week-${WEEK_START}"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "Branch ${branch} already exists; refusing to overwrite prior review work."
+            exit 0
+          fi
+          git switch -c "$branch"
+          git config user.name 'openstead-changelog[bot]'
+          git config user.email 'openstead-changelog[bot]@users.noreply.github.com'
+          git add "$ENTRY"
+          git commit -m "Draft changelog for week of ${WEEK_START}"
+          git push origin "$branch"
+          printf '\nReview the draft: https://github.com/%s/compare/main...%s\nOpen a draft PR after review.\n' "$GITHUB_REPOSITORY" "$branch" >> .weekly-pr-body.md
+          gh issue create --title "Review changelog for week of ${WEEK_START}" --body-file .weekly-pr-body.md
